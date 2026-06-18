@@ -1,11 +1,11 @@
-import React from 'react';
-import { Dimensions, StyleSheet, Text, View } from 'react-native';
+import React, { useState } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
 import { LineChart } from 'react-native-chart-kit';
 import { colors, font, radius, spacing } from '../theme/theme';
 
-const screenWidth = Dimensions.get('window').width;
-
 export default function TrendChart({ title, labels, data, color = colors.primary, suffix = '' }) {
+  const [width, setWidth] = useState(0);
+
   const chartConfig = {
     backgroundGradientFrom: colors.surface,
     backgroundGradientTo: colors.surface,
@@ -25,16 +25,20 @@ export default function TrendChart({ title, labels, data, color = colors.primary
   return (
     <View style={styles.wrapper}>
       <Text style={styles.title}>{title}</Text>
-      <LineChart
-        data={{ labels, datasets: [{ data, color: () => color }] }}
-        width={screenWidth - spacing.lg * 2 - spacing.lg * 2}
-        height={200}
-        chartConfig={chartConfig}
-        bezier
-        yAxisSuffix={suffix}
-        style={styles.chart}
-        fromZero
-      />
+      <View style={styles.chartArea} onLayout={(event) => setWidth(event.nativeEvent.layout.width)}>
+        {width > 0 ? (
+          <LineChart
+            data={{ labels, datasets: [{ data, color: () => color }] }}
+            width={width}
+            height={200}
+            chartConfig={chartConfig}
+            bezier
+            yAxisSuffix={suffix}
+            style={styles.chart}
+            fromZero
+          />
+        ) : null}
+      </View>
     </View>
   );
 }
@@ -49,8 +53,13 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     marginBottom: spacing.sm,
   },
+  chartArea: {
+    width: '100%',
+    borderRadius: radius.md,
+    overflow: 'hidden',
+  },
   chart: {
     borderRadius: radius.md,
-    marginLeft: -spacing.sm,
+    paddingRight: 0,
   },
 });

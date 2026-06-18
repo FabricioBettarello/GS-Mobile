@@ -1,6 +1,7 @@
 import React from 'react';
 import { Ionicons } from '@expo/vector-icons';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors, font } from '../theme/theme';
 import DashboardScreen from '../screens/DashboardScreen';
 import AlertsScreen from '../screens/AlertsScreen';
@@ -17,6 +18,9 @@ const icons = {
 };
 
 export default function AppTabs() {
+  const insets = useSafeAreaInsets();
+  const bottomInset = insets.bottom;
+
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
@@ -26,13 +30,13 @@ export default function AppTabs() {
         tabBarStyle: {
           backgroundColor: colors.backgroundAlt,
           borderTopColor: colors.border,
-          height: 64,
-          paddingBottom: 10,
+          height: 70 + bottomInset,
           paddingTop: 8,
+          paddingBottom: 12 + bottomInset,
         },
         tabBarLabelStyle: { fontSize: font.xs, fontWeight: '600' },
-        tabBarIcon: ({ color, size }) => (
-          <Ionicons name={icons[route.name]} size={size} color={color} />
+        tabBarIcon: ({ color }) => (
+          <Ionicons name={icons[route.name]} size={22} color={color} />
         ),
       })}
     >
